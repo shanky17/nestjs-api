@@ -1,0 +1,20 @@
+import { ConsoleLogger, ValidationPipe } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule, {
+    logger: new ConsoleLogger({
+      json: true,
+      colors: true,
+    }),
+  });
+
+  app.useGlobalPipes(new ValidationPipe());
+
+  const port = process.env.PORT ?? 8000;
+  await app.listen(port, () => {
+    console.log(`Server running on port: ${port}`);
+  });
+}
+bootstrap();
